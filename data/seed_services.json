@@ -1,0 +1,41 @@
+[
+  {
+    "name": "Payments Core API (Demo Healthy)",
+    "path": "/demo-healthy",
+    "method": "GET",
+    "expected_status": 200,
+    "sla_latency_ms": 250.0,
+    "sla_error_rate_pct": 1.0,
+    "timeout_sec": 3.0,
+    "probe_interval_sec": 30,
+    "failure_threshold": 1,
+    "environment": "production",
+    "owner_team": "payments-sre"
+  },
+  {
+    "name": "Checkout Edge Gateway (Demo Flaky)",
+    "path": "/demo-flaky",
+    "method": "GET",
+    "expected_status": 200,
+    "sla_latency_ms": 120.0,
+    "sla_error_rate_pct": 5.0,
+    "timeout_sec": 3.0,
+    "probe_interval_sec": 30,
+    "failure_threshold": 1,
+    "environment": "production",
+    "owner_team": "checkout-platform"
+  },
+  {
+    "name": "Search Indexer API (Demo Slow)",
+    "path": "/demo-flaky?mode=slow&delay_ms=180",
+    "method": "GET",
+    "expected_status": 200,
+    "sla_latency_ms": 100.0,
+    "sla_error_rate_pct": 2.0,
+    "timeout_sec": 3.0,
+    "probe_interval_sec": 60,
+    "failure_threshold": 1,
+    "environment": "staging",
+    "owner_team": "search-infra"
+  }
+]

@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.env
+data/*.db
+data/*.db-wal
+data/*.db-shm
+.coverage
+htmlcov/
+dist/
+build/

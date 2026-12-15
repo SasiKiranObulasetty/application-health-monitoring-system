@@ -1,0 +1,18 @@
+services:
+  health-monitor:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: pulsewatch-health-monitor
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.example
+    environment:
+      - HEALTH_MONITOR_DB_PATH=/app/data/health_monitor.db
+    volumes:
+      - health_monitor_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  health_monitor_data:
